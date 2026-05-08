@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1220" />
+    <title>Зачёт по уставам — подготовка</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: [
+                "Inter",
+                "ui-sans-serif",
+                "system-ui",
+                "-apple-system",
+                "Segoe UI",
+                "Roboto",
+                "sans-serif",
+              ],
+            },
+          },
+        },
+      };
+    </script>
+    <link
+      rel="preconnect"
+      href="https://rsms.me"
+      crossorigin />
+    <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="min-h-screen bg-slate-950 text-slate-100 font-sans antialiased">
+    <header
+      class="sticky top-0 z-30 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur">
+      <div
+        class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-3 sm:gap-4">
+        <div class="flex items-center gap-2 text-base font-semibold">
+          <span class="text-emerald-400">●</span>
+          <span class="hidden sm:inline">Уставы — подготовка</span>
+          <span class="sm:hidden">Уставы</span>
+        </div>
+        <nav id="nav" class="ml-auto flex items-center gap-1 text-sm"></nav>
+      </div>
+    </header>
+
+    <main id="view" class="mx-auto max-w-5xl px-4 py-6 pb-28 sm:py-8"></main>
+
+    <footer
+      id="mobile-nav-wrap"
+      class="fixed inset-x-0 bottom-0 z-30 border-t border-slate-800/80 bg-slate-950/95 backdrop-blur sm:hidden">
+      <div
+        id="mobile-nav"
+        class="mx-auto flex max-w-5xl items-stretch justify-around"></div>
+    </footer>
+
+    <script src="questions.js"></script>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

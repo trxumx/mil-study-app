@@ -1,0 +1,192 @@
+/* Subtle custom polish on top of Tailwind. */
+
+:root {
+  color-scheme: dark;
+  /* iOS safe-area переменные доступны как env(safe-area-inset-*) */
+}
+
+html,
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+  overscroll-behavior-y: contain;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+/* Поддержка safe-area на iPhone (нижний home-indicator) */
+header {
+  padding-top: env(safe-area-inset-top);
+}
+main {
+  /* запас под фиксированный нижний таббар + safe-area */
+  padding-bottom: calc(7rem + env(safe-area-inset-bottom));
+}
+@media (min-width: 640px) {
+  main {
+    padding-bottom: 3rem;
+  }
+}
+footer#mobile-nav-wrap {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Smooth focus rings */
+:focus-visible {
+  outline: 2px solid #34d399;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+/* Answer block typography */
+.answer p,
+.answer li {
+  line-height: 1.6;
+}
+.answer h4 {
+  margin-top: 1.1rem;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+.answer ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+}
+.answer ul ul {
+  list-style: circle;
+  padding-left: 1.2rem;
+  margin-top: 0.25rem;
+}
+.answer li + li {
+  margin-top: 0.25rem;
+}
+.answer p + p {
+  margin-top: 0.6rem;
+}
+
+/* Card flip-ish reveal */
+.reveal-enter {
+  animation: revealIn 220ms ease-out;
+}
+@keyframes revealIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Status pill colors */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid transparent;
+}
+.pill-new {
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  border-color: rgba(56, 189, 248, 0.25);
+}
+.pill-learn {
+  background: rgba(250, 204, 21, 0.12);
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.25);
+}
+.pill-review {
+  background: rgba(168, 85, 247, 0.12);
+  color: #d8b4fe;
+  border-color: rgba(168, 85, 247, 0.25);
+}
+.pill-mastered {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.3);
+}
+.pill-section {
+  background: rgba(148, 163, 184, 0.12);
+  color: #cbd5e1;
+  border-color: rgba(148, 163, 184, 0.25);
+}
+
+/* Mobile nav button */
+.mnav-btn {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 56px; /* комфортный тап-таргет */
+  padding: 0.5rem 0.25rem 0.55rem;
+  font-size: 0.72rem;
+  color: #94a3b8;
+  gap: 3px;
+  transition: color 120ms ease, background 120ms ease;
+}
+.mnav-btn:active {
+  background: rgba(148, 163, 184, 0.08);
+}
+.mnav-btn[aria-current="page"] {
+  color: #6ee7b7;
+}
+.mnav-btn .ic {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+/* Top nav active link */
+.tnav-btn[aria-current="page"] {
+  background: rgba(16, 185, 129, 0.14);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+/* Blurred placeholder for checklist mode */
+.blurred {
+  filter: blur(5px);
+  user-select: none;
+  cursor: pointer;
+  transition: filter 200ms ease;
+}
+.blurred:hover {
+  filter: blur(2px);
+}
+
+/* Subtle scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1e293b transparent;
+}
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e293b;
+  border-radius: 8px;
+}
+
+/* Progress ring */
+.ring-track {
+  stroke: #1e293b;
+}
+.ring-bar {
+  stroke: #34d399;
+  transition: stroke-dashoffset 400ms ease;
+}
